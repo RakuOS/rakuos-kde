@@ -103,18 +103,18 @@ rum remove -y plasma-discover \
   plasma-welcome \
   plasma-welcome-fedora
 
-## Remove Fedora Look and Feel
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedora.desktop
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedoradark.desktop
-rm -rf /usr/share/plasma/look-and-feel/org.fedoraproject.fedoralight.desktop
-
-## Remove Fedora Wallpapers
-rm /usr/share/wallpapers/Fedora
-rm -rf /usr/share/wallpapers/F${FEDORA_VERSION}
-
-#KDE customizations
+## Fedora's Plasma look and feel stays; only its default desktop wallpaper
+## becomes RakuOS's (/usr/share/wallpapers/RakuOS-Chojiro, rakuos-wallpapers).
+for lf in /usr/share/plasma/look-and-feel/org.fedoraproject.fedora*.desktop; do
+    [ -d "$lf" ] || continue
+    defaults="$lf/contents/defaults"
+    if [ -f "$defaults" ] && grep -q '^\[Wallpaper\]' "$defaults"; then
+        sed -i '/^\[Wallpaper\]/,/^\[/ s|^Image=.*|Image=RakuOS-Chojiro|' "$defaults"
+    else
+        printf '\n[Wallpaper]\nImage=RakuOS-Chojiro\n' >> "$defaults"
+    fi
+done
 rm /usr/share/applications/org.kde.foreground-booster.desktop
-sed -i '$r /usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/rakuos-pins.js' /usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js
 
 ## Enable Services
 systemctl enable plasmalogin.service
