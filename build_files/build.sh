@@ -96,6 +96,11 @@ rum install -y --exclude=pam-kwallet --exclude=kwalletmanager5 --skip-broken --s
   systemd-oomd-defaults \
   udisks2
 
+## The whole Colloid icon pack (every colorscheme and folder color, the Light
+## versions). rakuos-branding only brings Colloid and Colloid-Dark; the full
+## pack is opt-in on Origami, so it is installed here, per desktop image.
+rum install -y rakuos-icon-theme-full
+
 ## Remove packages
 rum remove -y plasma-discover \
   plasma-discover-offline-updates \
